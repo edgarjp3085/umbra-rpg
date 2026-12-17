@@ -1,0 +1,110 @@
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#0a0910;font-family:'Segoe UI',system-ui,Arial,sans-serif;color:#d8d3c8}
+#game{display:block;touch-action:none;cursor:crosshair}
+.hidden{display:none!important}
+/* ---------- overlays ---------- */
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;background:rgba(6,5,12,.82);z-index:20;text-align:center;padding:16px;overflow:auto}
+.panel{background:#14121f;border:1px solid #3a3452;border-radius:16px;padding:26px 30px;max-width:640px;width:min(94vw,640px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.tag{letter-spacing:5px;font-size:11px;color:#8d8577;margin-bottom:6px}
+h1{font-family:Cinzel,serif;font-size:min(13vw,64px);font-weight:800;letter-spacing:6px;color:#e0a83c;text-shadow:0 3px 0 #4a3413,0 0 30px rgba(224,168,60,.25)}
+h2{font-family:Cinzel,serif;font-size:26px;letter-spacing:3px;color:#e0a83c;margin-bottom:8px}
+.sub{color:#a49c8d;max-width:470px;margin:8px auto 20px;line-height:1.55;font-size:14.5px}
+.btn{font-family:inherit;font-weight:700;font-size:15px;letter-spacing:1.5px;padding:12px 28px;color:#1a1206;background:#e0a83c;border:0;border-radius:10px;cursor:pointer;transition:.15s;margin:4px}
+.btn:hover{background:#ffd97a;transform:translateY(-2px)}
+.btn.sec{background:transparent;color:#c9bfa8;border:1px solid #4a4360}
+.btn.sec:hover{border-color:#e0a83c;color:#ffd97a;background:transparent}
+.ctrl{display:flex;gap:16px;margin-top:20px;color:#7d7568;font-size:12.5px;flex-wrap:wrap;justify-content:center;line-height:1.5}
+.ctrl b{color:#c9bfa8}
+.best{margin-top:16px;color:#e0a83c;font-size:14px;font-family:Cinzel,serif;letter-spacing:1px}
+.foot{margin-top:18px;font-size:11px;color:#5a5348}
+/* ---------- HUD ---------- */
+#hud{position:fixed;top:0;left:0;right:0;padding:10px 12px;z-index:10;pointer-events:none;font-weight:700}
+#hudL{display:inline-block;vertical-align:top;width:min(240px,44vw)}
+.bar{height:16px;background:rgba(0,0,0,.55);border:1px solid #3a3452;border-radius:4px;overflow:hidden;position:relative}
+#hpFill{height:100%;background:#b8433c;width:100%}
+#hpTxt{position:absolute;inset:0;font-size:10.5px;color:#fff;text-align:center;line-height:15px;text-shadow:0 1px 2px #000}
+.bar.mp{height:11px;margin-top:3px}
+#mpFill{height:100%;background:#3d7bff;width:100%}
+#mpTxt{position:absolute;inset:0;font-size:9px;color:#dbe7ff;text-align:center;line-height:10px;text-shadow:0 1px 2px #000}
+#xpWrap{height:6px;margin-top:4px;background:rgba(0,0,0,.55);border:1px solid #3a3452;border-radius:3px;overflow:hidden}
+#xpFill{height:100%;background:#c9a227;width:0}
+#lvlTxt{font-size:11px;color:#c9a227;margin-top:3px;letter-spacing:1px}
+#hudC{position:absolute;left:50%;top:10px;transform:translateX(-50%);text-align:center}
+#floorTxt{font-family:Cinzel,serif;font-size:19px;color:#e0a83c;letter-spacing:3px;text-shadow:0 2px 4px #000}
+#bossWrap{width:min(380px,60vw);margin-top:4px}
+#bossWrap .bar{height:9px}
+#bossFill{height:100%;background:#8e2b52;width:100%}
+#bossName{font-size:10px;color:#d98aa8;letter-spacing:2px}
+#hudR{position:absolute;left:12px;top:66px;text-align:left;font-size:13.5px;line-height:1.7;text-shadow:0 1px 3px #000}
+#hudR .g{color:#ffd97a}#hudR .k{color:#d8d3c8}#hudR .p{color:#e77}
+#prompt{position:fixed;bottom:18vh;left:50%;transform:translateX(-50%);z-index:10;background:rgba(10,9,16,.85);border:1px solid #e0a83c;color:#ffd97a;padding:8px 18px;border-radius:8px;font-size:13px;letter-spacing:1px;pointer-events:none}
+#banner{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:15;pointer-events:none;opacity:0;transition:opacity .5s}
+#banner.show{opacity:1}
+#banner span{font-family:Cinzel,serif;font-size:min(9vw,44px);letter-spacing:8px;color:#e0a83c;text-shadow:0 4px 20px #000,0 0 40px rgba(224,168,60,.3)}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s;z-index:18}
+#fade.on{opacity:1;pointer-events:all}
+/* ---------- botões ---------- */
+#topBtns{position:fixed;top:10px;right:10px;z-index:30;display:flex;gap:7px}
+#topBtns button{width:36px;height:36px;border-radius:9px;border:1px solid #4a4360;background:rgba(20,18,31,.8);color:#c9bfa8;font-size:15px;cursor:pointer}
+#topBtns button:hover{border-color:#e0a83c}
+#touchUI{position:fixed;right:14px;bottom:16px;z-index:12;display:none;flex-direction:column;align-items:center;gap:10px}
+body.touch #touchUI{display:flex}
+.tbtn{width:72px;height:72px;border-radius:50%;background:rgba(20,18,31,.75);border:2px solid #6b5f43;color:#ffd97a;font-size:28px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.tbtn.small{width:54px;height:54px;font-size:22px}
+.tbtn:active{background:rgba(224,168,60,.25)}
+/* ---------- bênçãos ---------- */
+#luCards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.lucard{width:150px;padding:18px 12px;border:1px solid #4a4360;border-radius:12px;background:#181526;cursor:pointer;transition:.15s}
+.lucard:hover{transform:translateY(-4px);border-color:#e0a83c}
+.lucard .ic{font-size:30px}.lucard .nm{font-family:Cinzel,serif;color:#e0a83c;margin:8px 0 4px;font-size:15px}.lucard .ds{font-size:12px;color:#a49c8d;line-height:1.4}
+/* ---------- inventário / loja ---------- */
+.invHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.eqRow{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.eq{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #3a3452;border-radius:9px;background:#100e19;font-size:13px;text-align:left;min-height:44px;cursor:pointer}
+.eq:hover{border-color:#6b5f8a}
+.eq .nm{font-weight:700}.eq .st{color:#8d8577;font-size:11.5px}
+#bag{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.bslot{aspect-ratio:1;border:1px solid #3a3452;border-radius:9px;background:#100e19;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;position:relative}
+.bslot.sel{outline:2px solid #e0a83c}
+#det{margin-top:14px;padding:12px;border:1px solid #3a3452;border-radius:10px;background:#100e19;min-height:64px}
+#det .nm{font-family:Cinzel,serif;font-size:16px;letter-spacing:1px}
+#det .rr{font-size:11px;letter-spacing:2px;margin-left:8px}
+#det .st{font-size:13px;color:#a49c8d;margin:5px 0 10px}
+.shopRow{display:flex;align-items:center;gap:12px;padding:9px 10px;border:1px solid #3a3452;border-radius:10px;background:#100e19;margin-bottom:8px;text-align:left}
+.shopRow .ic{font-size:22px;width:30px;text-align:center}
+.shopRow .info{flex:1}.shopRow .nm{font-weight:700;font-size:13.5px}.shopRow .st{font-size:11.5px;color:#8d8577}
+.buy{padding:8px 14px;font-size:13px}
+#shopMsg{color:#e77;font-size:12.5px;min-height:16px;margin-top:4px}
+.stats2{display:flex;gap:22px;justify-content:center;margin:14px 0}
+.stats2 span{display:block;font-family:Cinzel,serif;font-size:26px;color:#ffd97a}
+.stats2 label{font-size:10px;letter-spacing:2px;color:#7d7568}
+@media(max-width:560px){#bag{grid-template-columns:repeat(4,1fr)} .panel{padding:18px 14px}}
+/* ---------- comercial v1.1 ---------- */
+#setRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#8d8577}
+#setRow label{display:flex;align-items:center;gap:6px;background:#100e19;border:1px solid #3a3452;border-radius:8px;padding:7px 10px;cursor:pointer}
+#setRow input{accent-color:#e0a83c}
+#setRow select{background:#14121f;border:1px solid #4a4360;color:#c9bfa8;border-radius:6px;padding:2px 6px;font-family:inherit;font-size:12px;cursor:pointer}
+#setRow select:hover{border-color:#e0a83c}
+#joyBase{position:fixed;z-index:11;width:110px;height:110px;border-radius:50%;border:2px solid rgba(224,168,60,.4);background:rgba(20,18,31,.3);display:none;pointer-events:none}
+#joyStick{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(224,168,60,.5);transform:translate(-50%,-50%)}
+#hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10;font-size:12px;color:#a49c8d;background:rgba(10,9,16,.8);padding:6px 14px;border-radius:8px;pointer-events:none;border:1px solid #3a3452}
+#potCD{position:absolute;inset:0;background:rgba(0,0,0,.6);border-radius:50%;display:none}
+#btnPot{position:relative;overflow:hidden}
+.credit{margin-top:14px;font-size:11px;color:#5a5348;line-height:1.6}
+.langRow{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.langRow button{background:transparent;border:1px solid #4a4360;color:#c9bfa8;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;letter-spacing:1px}
+.langRow button.on{border-color:#e0a83c;color:#ffd97a}
+.volRow{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:12px;color:#8d8577}
+.volRow input{width:130px;accent-color:#e0a83c}
+#padHint{font-size:11px;color:#5a5348;margin-top:6px}
+/* ---------- RPG: quests / diálogo / intro ---------- */
+#questTracker{position:fixed;left:12px;top:148px;z-index:10;max-width:min(320px,70vw);background:rgba(10,9,16,.85);border:1px solid #6b5f43;border-left:3px solid #e0a83c;color:#ffd97a;padding:7px 12px;border-radius:0 8px 8px 0;font-size:12.5px;letter-spacing:.3px;pointer-events:none}
+#dialog{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:25;width:min(92vw,620px);background:#14121f;border:1px solid #e0a83c;border-radius:14px;padding:16px 20px 12px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+#dlgName{font-family:Cinzel,serif;color:#e0a83c;letter-spacing:2px;font-size:14px;margin-bottom:6px}
+#dlgText{font-size:14.5px;line-height:1.6;color:#d8d3c8;min-height:48px}
+#dlgNext{text-align:right;font-size:11.5px;color:#8d8577;margin-top:8px;letter-spacing:1px}
+#ovIntro .panel{text-align:left}
+#ovIntro h2{text-align:center}
+#ovIntro .panel{margin:auto;max-height:calc(100vh - 32px);overflow:auto}
+#btnIntroNext{display:block;margin:14px auto 0;white-space:nowrap;max-width:100%}

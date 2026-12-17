@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="UMBRA — A Masmorra Infinita. Action RPG roguelike procedural para navegador. Desça, saqueie, sobreviva.">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🕯️</text></svg>">
+<title>UMBRA — A Masmorra Infinita v1.4.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hudL">
+    <div class="bar"><div id="hpFill"></div><div id="hpTxt"></div></div>
+    <div class="bar mp"><div id="mpFill"></div><div id="mpTxt"></div></div>
+    <div id="xpWrap"><div id="xpFill"></div></div>
+    <div id="lvlTxt">NV 1</div>
+  </div>
+  <div id="hudC">
+    <div id="floorTxt">ANDAR 1</div>
+    <div id="bossWrap" class="hidden"><div id="bossName">GUARDIÃO DA PROFUNDIDADE</div><div class="bar"><div id="bossFill"></div></div></div>
+  </div>
+  <div id="hudR"><div class="g">◉ <span id="goldTxt">0</span></div><div class="k">☠ <span id="killTxt">0</span></div><div class="p">🧪 <span id="potTxt">1</span></div></div>
+</div>
+<div id="prompt" class="hidden">E · INTERAGIR</div>
+<div id="banner"><span></span></div>
+<div id="fade"></div>
+
+<div id="topBtns">
+  <button id="btnBag" title="Mochila (I)">🎒</button>
+  <button id="btnMute" title="Som (M)">🔊</button>
+  <button id="btnFS" title="Tela cheia (V)">⛶</button>
+</div>
+<div id="touchUI">
+  <div class="tbtn small hidden" id="btnShopT">🏪</div>
+  <div class="tbtn small" id="btnFire">🔥</div>
+  <div class="tbtn small" id="btnBolt">⚡</div>
+  <div class="tbtn small" id="btnDash">💨</div>
+  <div class="tbtn small" id="btnPot">🧪<div id="potCD"></div></div>
+  <div class="tbtn" id="btnAtk">⚔️</div>
+</div>
+<div id="joyBase"><div id="joyStick"></div></div>
+<div id="hint" class="hidden"></div>
+<div id="questTracker" class="hidden"><span id="questIc">📜</span> <span id="questTxt"></span></div>
+
+<div id="dialog" class="hidden">
+  <div id="dlgName">???</div>
+  <div id="dlgText"></div>
+  <div id="dlgNext">E · continuar ▸</div>
+</div>
+
+<div id="ovIntro" class="ov hidden">
+  <div class="panel">
+    <div class="tag" id="introKicker">UMBRA · PRÓLOGO</div>
+    <h2 id="introTitle">A Vila Valverde</h2>
+    <p class="sub" id="introText" style="text-align:left;max-width:520px"></p>
+    <button class="btn" id="btnIntroNext">CONTINUAR ▸</button>
+  </div>
+</div>
+
+<div id="ovMenu" class="ov">
+  <div class="tag">ACTION RPG · ROGUELIKE</div>
+  <h1>UMBRA</h1>
+  <div class="tag" style="margin-top:4px" id="menuSub2">A MASMORRA INFINITA · THE ENDLESS DUNGEON</div>
+  <p class="sub" id="menuDesc">Desça por masmorras geradas proceduralmente, saqueie baús, equipe relíquias de cinco raridades e enfrente o Guardião a cada três profundidades. A morte é permanente — a lenda, não.</p>
+  <button class="btn" id="btnPlay">⚔ DESCER À MASMORRA</button>
+  <button class="btn sec hidden" id="btnContinue">▶ CONTINUAR AVENTURA</button>
+  <div class="ctrl" id="ctrlList">
+    <span><b>WASD/Setas</b> mover</span><span><b>Mouse / Espaço</b> atacar</span>
+    <span><b>F</b> 🔥 bola de fogo (15 MP)</span><span><b>R</b> ⚡ raio (30 MP)</span>
+    <span><b>Shift</b> dash</span><span><b>E</b> interagir / descer</span><span><b>I</b> mochila</span><span><b>Q</b> poção</span>
+    <span><b>Celular</b> joystick + botões</span><span><b>V</b> tela cheia</span>
+  </div>
+  <div class="volRow"><span id="volLabel">🔊 Volume</span><input type="range" id="volRange" min="0" max="100" value="33"></div>
+  <div id="setRow">
+    <label><span id="lbSound">Som</span> <input type="checkbox" id="setSound" checked></label>
+    <label><span id="lbShake">Tremor</span> <input type="checkbox" id="setShake" checked></label>
+    <label><span id="lbDmg">Dano</span> <input type="checkbox" id="setDmg" checked></label>
+    <label><span id="lbFlash">Flash</span> <input type="checkbox" id="setFlash" checked></label>
+    <label><span id="lbGfx">Gráficos</span> <select id="setQual"><option value="low">Baixo</option><option value="med">Médio</option><option value="high">Alto</option></select></label>
+  </div>
+  <div class="langRow"><button id="langPT" class="on">PT-BR</button><button id="langEN">ENGLISH</button></div>
+  <div class="best" id="bestLine"></div>
+  <div class="foot">v1.4.1 · roda offline · otimizado p/ itch.io</div>
+</div>
+
+<div id="ovLevel" class="ov hidden">
+  <div class="panel">
+    <h2>SUBIU DE NÍVEL</h2>
+    <p class="sub" style="margin-bottom:0">Escolha uma bênção</p>
+    <div id="luCards"></div>
+  </div>
+</div>
+
+<div id="ovInv" class="ov hidden">
+  <div class="panel">
+    <div class="invHead"><h2 style="margin:0">MOCHILA</h2><button class="btn sec" id="btnInvClose">FECHAR</button></div>
+    <div class="eqRow" id="eqRow"></div>
+    <div id="bag"></div>
+    <div id="det"><span style="color:#6b6459;font-size:13px">Selecione um item para equipar ou vender.</span></div>
+  </div>
+</div>
+
+<div id="ovShop" class="ov hidden">
+  <div class="panel">
+    <div class="invHead"><h2 style="margin:0">MERCADOR Errante</h2><button class="btn sec" id="btnShopClose">SAIR</button></div>
+    <div style="color:#ffd97a;font-size:14px;margin-bottom:12px">◉ Seu ouro: <b id="shopGold">0</b></div>
+    <div id="shopList"></div>
+    <div id="shopMsg"></div>
+  </div>
+</div>
+
+<div id="ovPause" class="ov hidden">
+  <div class="panel">
+    <h2>PAUSADO</h2>
+    <p class="sub" style="margin-bottom:10px">A masmorra espera por você...</p>
+    <button class="btn" id="btnResume">CONTINUAR</button>
+    <button class="btn sec" id="btnQuit">ABANDONAR A EXPEDIÇÃO</button>
+    <div id="setRow">
+      <label>🔊 Som <input type="checkbox" id="setSound2" checked></label>
+      <label>📳 Tremor <input type="checkbox" id="setShake2" checked></label>
+    </div>
+    <div class="credit">WASD mover · Mouse/Espaço atacar · Shift dash · E interagir · Q poção · I mochila</div>
+  </div>
+</div>
+
+<div id="ovDead" class="ov hidden">
+  <div class="panel">
+    <div class="tag">A ESCURIDÃO O RECLAMOU</div>
+    <h2 style="color:#b8433c">VOCÊ CAIU</h2>
+    <div class="stats2">
+      <div><span id="dFloor"></span><label>ANDAR</label></div>
+      <div><span id="dLevel"></span><label>NÍVEL</label></div>
+      <div><span id="dKills"></span><label>ABATES</label></div>
+      <div><span id="dGold"></span><label>OURO</label></div>
+    </div>
+    <div class="best" id="dBest"></div><br>
+    <button class="btn" id="btnRetry">⚔ DESCER NOVAMENTE</button>
+    <button class="btn sec" id="btnMenu2">MENU</button>
+  </div>
+</div>
+
+
+  <script src="js/00-base.js"></script>
+  <script src="js/01-audio.js"></script>
+  <script src="js/02-state.js"></script>
+  <script src="js/03-items.js"></script>
+  <script src="js/04-dungeon.js"></script>
+  <script src="js/05-loot.js"></script>
+  <script src="js/06-fx.js"></script>
+  <script src="js/07-update.js"></script>
+  <script src="js/08-draw.js"></script>
+  <script src="js/09-ui.js"></script>
+  <script src="js/10-input.js"></script>
+  <script src="js/11-loop.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/overworld.js"></script>
+  <script src="js/quests.js"></script>
+  <script src="js/savegame.js"></script>
+  <script src="js/boot.js"></script>
+</body>
+</html>
